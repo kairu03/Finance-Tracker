@@ -1,0 +1,13 @@
+{
+  "files": {
+    "main.css": "/Finance-Tracker/static/css/main.e479ea21.css",
+    "main.js": "/Finance-Tracker/static/js/main.3c235807.js",
+    "index.html": "/Finance-Tracker/index.html",
+    "main.e479ea21.css.map": "/Finance-Tracker/static/css/main.e479ea21.css.map",
+    "main.3c235807.js.map": "/Finance-Tracker/static/js/main.3c235807.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.e479ea21.css",
+    "static/js/main.3c235807.js"
+  ]
+}
