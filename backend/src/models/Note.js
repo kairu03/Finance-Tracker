@@ -12,11 +12,20 @@ const noteSchema = new mongoose.Schema({
     type: String,
     required: true
   },
+  type: {
+    type: String,
+    enum: ["income", "expense"],
+    required: true,
+  },
+  date: {
+    type: Date,
+    required: true
+  }
 },
   { timestamps: true } // createdAt, updatedAt
 );
 
 // create a 'Note' model based of noteSchema
-const Note = mongoose.model|('Note', noteSchema);
+const Note = mongoose.model('Note', noteSchema);
 
 export default Note;
