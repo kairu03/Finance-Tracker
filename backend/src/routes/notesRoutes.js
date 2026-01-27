@@ -3,10 +3,10 @@ import { createNote, updateNote, deleteNote, getAllNotes, getNoteById } from '..
 
 const router = express.Router();
 
-router.get("/", getAllNotes);
-router.get("/:id", getNoteById);
-router.post("/", createNote);
-router.put("/:id", updateNote);
-router.delete("/:id", deleteNote);
+router.get("/", getAllNotes); // GET
+router.get("/:id", getNoteById); // GET
+router.post("/", createNote); // POST
+router.put("/:id", updateNote); // PUT
+router.delete("/:id", deleteNote); // DELETE
 
 export default router;

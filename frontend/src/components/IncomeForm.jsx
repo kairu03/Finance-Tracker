@@ -1,34 +1,45 @@
 import { useState } from 'react';
 import dayjs from 'dayjs';
-import React from 'react';
+import toast from 'react-hot-toast';
+import axios from 'axios';
 
 const IncomeForm = ({ addIncome }) => {
-  const [ amount, setAmount ] = useState('');
-  const [ source, setSource ] = useState('Allowance');
-  const [ date, setDate ] = useState('');
+  const [amount, setAmount] = useState('');
+  const [category, setCategory] = useState('Allowance');
+  const [date, setDate] = useState('');
 
-  const handleSubmitIncome = (event) => {
+
+  const handleSubmitIncome = async (event) => {
     event.preventDefault();
 
     const dateToday = dayjs().format('YYYY-MM-DD');
 
+    // Prepare the transaction object
     const transaction = {
-      id: crypto.randomUUID(),
-      type: "income",
+      type: 'income',
       amount,
-      source,
+      category, // now using category instead of source
       date: dateToday
+    };
+
+    try {
+      // Send to backend first
+      const res = await axios.post('http://localhost:5001/api/notes', transaction);
+
+      // Add to frontend state after backend succeeds
+      addIncome(res.data);
+
+      // Reset form
+      setAmount('');
+      setCategory('Allowance'); // reset to default
+      setDate('');
+
+    } catch (error) {
+      console.error('Error adding transaction', error);
+      toast.error('Failed to add transaction');
     }
-    addIncome(transaction);
-    setAmount('');
-    setSource('Allowance');
-    setDate('');
-  }
+  };
 
-  const amountValue = Number(amount);
-  const isDisabled = !amount || Number.isNaN(amountValue) || amountValue <= 0;
-
-  
   return (
     <div className="form-container income-form">
       <div className="form-header">
@@ -44,15 +55,16 @@ const IncomeForm = ({ addIncome }) => {
             placeholder="Enter amount"
             value={amount}
             onChange={(e) => setAmount(e.target.value)}
+            autoComplete='off'
           />
         </div>
         <div className="form-group">
-          <label htmlFor="income-source">Source</label>
-          <select 
-              id="income-source" 
-              value={source} 
-              onChange={(e) => setSource(e.target.value)}
-              >
+          <label htmlFor="income-category">category</label>
+          <select
+            id="income-category"
+            value={category}
+            onChange={(e) => setCategory(e.target.value)}
+          >
             <option>Allowance</option>
             <option>Part-time Job</option>
             <option>Gift</option>
@@ -68,11 +80,11 @@ const IncomeForm = ({ addIncome }) => {
             onChange={(e) => setDate(e.target.value)}
           />
         </div>
-        <button 
-          type="submit" 
+        <button
+          type="submit"
           className="btn btn-income"
-          disabled={isDisabled}
-          >+ Add Income
+          disabled={!amount || Number.isNaN(Number(amount)) || Number(amount) <= 0}
+        >+ Add Income
         </button>
       </form>
     </div>

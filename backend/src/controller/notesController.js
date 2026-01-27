@@ -46,9 +46,7 @@ export const updateNote = async (req, res) => {
     const { amount, category, type, date } = req.body;
     const updatedNote = await Note.findByIdAndUpdate(req.params.id,
       { amount, category, type, date },
-      {
-        new: true
-      });
+      { new: true });
     if (!updatedNote) return res.status(404).json({ message: 'Note not Found' });
 
     res.status(200).json({ updatedNote }); // return the updated note
@@ -71,6 +69,12 @@ export const deleteNote = async (req, res) => {
     res.status(500).json({ message: 'Internal server error' });
   }
 };
+
+
+
+
+
+ 
 
 
 

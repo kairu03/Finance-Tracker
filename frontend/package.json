@@ -5,9 +5,11 @@
   "description": "A functional finance tracker for students",
   "private": true,
   "dependencies": {
+    "axios": "^1.13.3",
     "dayjs": "^1.11.19",
     "react": "^18.2.0",
-    "react-dom": "^18.2.0"
+    "react-dom": "^18.2.0",
+    "react-hot-toast": "^2.6.0"
   },
   "scripts": {
     "dev": "vite",

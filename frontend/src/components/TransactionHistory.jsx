@@ -26,29 +26,29 @@ const TransactionHistory = ({ transactions, deleteTransaction}) => {
       
       <div className="transaction-list">
         <div className="transaction-column">
-          {column1.map((transaction) => (
+          {column1.map((transaction, index) => (
             <TransactionItem
-              key={transaction.id}
+              key={transaction._id ?? index} // fallback if id missing
               icon={transaction.type === 'income' ? "➕" :  "➖"}
               amount={transaction.amount}
               description={transaction.source || transaction.category}
               date={transaction.date}
               type={transaction.type}
-              id={transaction.id}
+              id={transaction._id}
               deleteTransaction={deleteTransaction}
             />
           ))}
         </div>
         <div className="transaction-column">
-          {column2.map((transaction) => (
+          {column2.map((transaction, index) => (
             <TransactionItem
-              key={transaction.id}
+              key={transaction._id ?? index} // fallback if id missing
               icon={transaction.type === 'income' ? "➕" :  "➖"}
               amount={transaction.amount}
               description={transaction.source || transaction.category}
               date={transaction.date}
               type={transaction.type}
-              id={transaction.id}
+              id={transaction._id}
               deleteTransaction={deleteTransaction}
             />
           ))}

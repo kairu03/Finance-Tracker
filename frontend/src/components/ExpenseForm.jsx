@@ -7,34 +7,36 @@ const ExpenseForm = ({ addExpense }) => {
   const [ category, setCategory ] = useState('Food');
   const [ date, setDate ] = useState('');
 
-  const handleSubmitExpense = (event) => {
+  const handleSubmitExpense = async (event) => {
     event.preventDefault();
-
-    // Validate that amount is a valid number - prevent submission if invalid
-    const amountValue = Number(amount);
-    if (!amount || Number.isNaN(amountValue) || amountValue <= 0) {
-      return; // Don't submit if amount is not a valid positive number
-    }
 
     const dateToday = dayjs().format('YYYY-MM-DD');
 
+    // Prepare the transaction object
     const transaction = {
-      id: crypto.randomUUID(),
-      type: "expense",
+      type: 'expense',
       amount,
-      category,
+      category, // now using category instead of source
       date: dateToday
+    };
+
+    try {
+      // Send to backend first
+      const res = await axios.post('http://localhost:5001/api/notes', transaction);
+
+      // Add to frontend state after backend succeeds
+      addIncome(res.data);
+
+      // Reset form
+      setAmount('');
+      setCategory('Allowance'); // reset to default
+      setDate('');
+
+    } catch (error) {
+      console.error('Error adding transaction', error);
+      toast.error('Failed to add transaction');
     }
-
-    addExpense(transaction);
-    setAmount('');
-    setCategory('Food');
-    setDate('');
-  }
-
-  // Calculate isDisabled during render so it can be used in the button's disabled prop
-  const amountValue = Number(amount);
-  const isDisabled = !amount || Number.isNaN(amountValue) || amountValue <= 0;
+  };
 
   return (
     <div className="form-container expense-form">
@@ -51,6 +53,7 @@ const ExpenseForm = ({ addExpense }) => {
             placeholder="Enter amount"
             value={amount}
             onChange={(e) => setAmount(e.target.value)}
+            autoComplete='off'
           />
         </div>
         <div className="form-group">
@@ -77,7 +80,7 @@ const ExpenseForm = ({ addExpense }) => {
         <button 
           type="submit" 
           className="btn btn-expense"
-          disabled={isDisabled}
+          disabled={!amount || Number.isNaN(Number(amount)) || Number(amount) <= 0}
           >
           <span>🗑️</span> Add Expense
         </button>
