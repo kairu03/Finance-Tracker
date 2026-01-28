@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import dayjs from 'dayjs';
 import React from 'react';
+import axios from 'axios';
+import toast from 'react-hot-toast';
 
 const ExpenseForm = ({ addExpense }) => {
   const [ amount, setAmount ] = useState('');
@@ -10,26 +12,28 @@ const ExpenseForm = ({ addExpense }) => {
   const handleSubmitExpense = async (event) => {
     event.preventDefault();
 
-    const dateToday = dayjs().format('YYYY-MM-DD');
-
     // Prepare the transaction object
     const transaction = {
       type: 'expense',
       amount,
       category, // now using category instead of source
-      date: dateToday
+      date: date || dayjs().format('YYYY-MM-DD')
+
     };
 
     try {
       // Send to backend first
-      const res = await axios.post('http://localhost:5001/api/notes', transaction);
+      const res = await axios.post(
+        `${import.meta.env.VITE_API_URL}/api/notes`,
+        transaction
+      );
 
       // Add to frontend state after backend succeeds
-      addIncome(res.data);
+      addExpense(res.data);
 
       // Reset form
       setAmount('');
-      setCategory('Allowance'); // reset to default
+      setCategory('Food'); // reset to default
       setDate('');
 
     } catch (error) {

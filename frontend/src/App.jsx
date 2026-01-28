@@ -64,7 +64,7 @@ const App = () => {
   const deleteTransaction = async (id) => {
   try {
     // delete from backend
-    await axios.delete(`http://localhost:5001/api/notes/${id}`);
+    await axios.delete(`${import.meta.env.VITE_API_URL}/api/notes/${id}`);
 
     // update frontend state
     setTransactions(prev => prev.filter(transaction => transaction._id !== id));

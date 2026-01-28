@@ -8,23 +8,24 @@ const IncomeForm = ({ addIncome }) => {
   const [category, setCategory] = useState('Allowance');
   const [date, setDate] = useState('');
 
-
   const handleSubmitIncome = async (event) => {
     event.preventDefault();
-
-    const dateToday = dayjs().format('YYYY-MM-DD');
 
     // Prepare the transaction object
     const transaction = {
       type: 'income',
       amount,
       category, // now using category instead of source
-      date: dateToday
+      date: date || dayjs().format('YYYY-MM-DD')
     };
 
     try {
       // Send to backend first
-      const res = await axios.post('http://localhost:5001/api/notes', transaction);
+      const res = await axios.post(
+        `${import.meta.env.VITE_API_URL}/api/notes`,
+        transaction
+      );
+
 
       // Add to frontend state after backend succeeds
       addIncome(res.data);
