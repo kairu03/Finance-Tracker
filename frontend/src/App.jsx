@@ -16,7 +16,7 @@ const App = () => {
   useEffect(() => {
     const fetchNotes = async () => {
       try {
-        const res = await axios.get(`${import.meta.env.VITE_API_URL}/api/notes`);
+        const res = await axios.get("http://localhost:5001/api/notes");
         console.log(res.data);
         setTransactions(res.data);
         setIsRateLimit(false);
@@ -64,8 +64,8 @@ const App = () => {
   const deleteTransaction = async (id) => {
   try {
     // delete from backend
-    await axios.delete(`${import.meta.env.VITE_API_URL}/api/notes/${id}`);
-
+    await axios.delete(`http://localhost:5001/api/notes/${id}`);
+    
     // update frontend state
     setTransactions(prev => prev.filter(transaction => transaction._id !== id));
 

@@ -5,9 +5,9 @@ import axios from 'axios';
 import toast from 'react-hot-toast';
 
 const ExpenseForm = ({ addExpense }) => {
-  const [ amount, setAmount ] = useState('');
-  const [ category, setCategory ] = useState('Food');
-  const [ date, setDate ] = useState('');
+  const [amount, setAmount] = useState('');
+  const [category, setCategory] = useState('Food');
+  const [date, setDate] = useState('');
 
   const handleSubmitExpense = async (event) => {
     event.preventDefault();
@@ -22,9 +22,8 @@ const ExpenseForm = ({ addExpense }) => {
     };
 
     try {
-      // Send to backend first
-      const res = await axios.post(
-        `${import.meta.env.VITE_API_URL}/api/notes`,
+      // Send to backend first  
+      const res = await axios.post("http://localhost:5001/api/notes",
         transaction
       );
 
@@ -62,9 +61,9 @@ const ExpenseForm = ({ addExpense }) => {
         </div>
         <div className="form-group">
           <label htmlFor="expense-category">Category</label>
-          <select id="expense-category" 
-              value={category}
-              onChange={(e) => setCategory(e.target.value)}>
+          <select id="expense-category"
+            value={category}
+            onChange={(e) => setCategory(e.target.value)}>
             <option>Food</option>
             <option>Transport</option>
             <option>School Supplies</option>
@@ -81,11 +80,11 @@ const ExpenseForm = ({ addExpense }) => {
             onChange={(e) => setDate(e.target.value)}
           />
         </div>
-        <button 
-          type="submit" 
+        <button
+          type="submit"
           className="btn btn-expense"
           disabled={!amount || Number.isNaN(Number(amount)) || Number(amount) <= 0}
-          >
+        >
           <span>🗑️</span> Add Expense
         </button>
       </form>

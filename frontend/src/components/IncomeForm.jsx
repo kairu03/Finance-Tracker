@@ -21,8 +21,7 @@ const IncomeForm = ({ addIncome }) => {
 
     try {
       // Send to backend first
-      const res = await axios.post(
-        `${import.meta.env.VITE_API_URL}/api/notes`,
+      const res = await axios.post("http://localhost:5001/api/notes",
         transaction
       );
 
