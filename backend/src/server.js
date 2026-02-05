@@ -16,10 +16,10 @@ const PORT = process.env.PORT || 5001;
 
 app.use(
   cors({
-    origin: 'http://localhost:5173'
+    origin: 'http://localhost:5173' 
   }));
 
-// middleware
+// Middleware that parses JSON body
 // this will allow you to get access to req.body or will parse JSON bodies
 app.use(express.json());
 app.use(rateLimiter);

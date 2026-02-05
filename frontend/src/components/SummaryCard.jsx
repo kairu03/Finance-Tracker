@@ -1,4 +1,3 @@
-import React from 'react';
 
 const SummaryCard = ({ icon, title, amount, bgIcon, cardType }) => {
   return (

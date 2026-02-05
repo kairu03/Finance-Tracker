@@ -9,9 +9,9 @@ import axios from 'axios';
 
 const App = () => {
   const [transactions, setTransactions] = useState([]);
-  const [ isRateLimit, setIsRateLimit ] = useState(false);
+  const [isRateLimit, setIsRateLimit] = useState(false);
   // const [ notes, setNotes ] = useState([]);
-  const [ loading, setLoading ] = useState(true);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     const fetchNotes = async () => {
@@ -62,38 +62,56 @@ const App = () => {
   };
 
   const deleteTransaction = async (id) => {
-  try {
-    // delete from backend
-    await axios.delete(`http://localhost:5001/api/notes/${id}`);
-    
-    // update frontend state
-    setTransactions(prev => prev.filter(transaction => transaction._id !== id));
+    try {
+      // delete from backend
+      await axios.delete(`http://localhost:5001/api/notes/${id}`);
 
-    toast.success('Transaction deleted successfully 🗑️');
-  } catch (error) {
-    console.error('Error deleting transaction', error);
-    toast.error('Failed to delete transaction');
+      // update frontend state
+      setTransactions(prev => prev.filter(transaction => transaction._id !== id));
+
+      toast.success('Transaction deleted successfully 🗑️');
+    } catch (error) {
+      console.error('Error deleting transaction', error);
+      toast.error('Failed to delete transaction');
+    }
+  };
+
+  const updateTransaction = async (id, updatedTransaction) => {
+    try {
+      const res = await axios.put(`http://localhost:5001/api/notes/${id}`, updatedTransaction);
+
+      // update frontend state
+      setTransactions(prev => 
+        prev.map(transaction => 
+          transaction._id === id ? res.data : transaction
+        )
+      );
+
+    } catch (error) { 
+      console.log('Error updating transaction', error);
+      toast.error('Failed to update transaction');
+    }
   }
-};
 
   return (
     <div className="App">
       <Header />
 
       {isRateLimit ? <RateLimitUI /> :
-      <main className="main-content">
-        <SummaryCards 
-          transactions={transactions}
-        />
-        <InputForms 
-          addIncome={addIncome}
-          addExpense={addExpense}
-        />
-        <TransactionHistory 
-          transactions={transactions}
-          deleteTransaction={deleteTransaction}
-        />
-      </main>
+        <main className="main-content">
+          <SummaryCards
+            transactions={transactions}
+          />
+          <InputForms
+            addIncome={addIncome}
+            addExpense={addExpense}
+          />
+          <TransactionHistory
+            transactions={transactions}
+            deleteTransaction={deleteTransaction}
+            updateTransaction={updateTransaction}
+          />
+        </main>
       }
     </div>
   );

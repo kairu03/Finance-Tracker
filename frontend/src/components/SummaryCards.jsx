@@ -1,5 +1,5 @@
-import React from 'react';
 import SummaryCard from './SummaryCard';
+import '../styles/SummaryCards.css';
 
 const SummaryCards = ({ transactions }) => {
   

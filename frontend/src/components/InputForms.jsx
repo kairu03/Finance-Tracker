@@ -1,6 +1,6 @@
-import React from 'react';
 import IncomeForm from './IncomeForm';
 import ExpenseForm from './ExpenseForm';
+import '../styles/InputForms.css';
 
 const InputForms = ( { addIncome, addExpense } ) => {
   

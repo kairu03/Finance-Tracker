@@ -1,6 +1,7 @@
-import React from 'react';
+import '../styles/TransactionItem.css';
 
-const TransactionItem = ({ icon, amount, description, date, type, deleteTransaction, id }) => {
+const TransactionItem = ({ 
+  icon, amount, description, date, type, deleteTransaction, id, editTransaction }) => {
   return (
     <div className={`transaction-item ${type}-item`}>
       <span className="transaction-icon">{icon}</span>
@@ -11,7 +12,9 @@ const TransactionItem = ({ icon, amount, description, date, type, deleteTransact
         <span className="transaction-description">{description}</span>
         <span className="transaction-date">{date}</span>
       </div>
-      <button className="delete-btn" 
+      <button className="edit-button" 
+        onClick={editTransaction}>Edit</button>
+      <button className="delete-button" 
         onClick={() => deleteTransaction(id)}>🗑️</button>
     </div>
   );

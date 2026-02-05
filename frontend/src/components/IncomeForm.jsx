@@ -24,8 +24,6 @@ const IncomeForm = ({ addIncome }) => {
       const res = await axios.post("http://localhost:5001/api/notes",
         transaction
       );
-
-
       // Add to frontend state after backend succeeds
       addIncome(res.data);
 
@@ -39,6 +37,7 @@ const IncomeForm = ({ addIncome }) => {
       toast.error('Failed to add transaction');
     }
   };
+
 
   return (
     <div className="form-container income-form">
